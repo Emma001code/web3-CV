@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Globe Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        #globe-canvas {
+            border: 2px solid #fff;
+            border-radius: 50%;
+        }
+        .container {
+            text-align: center;
+        }
+        h1 {
+            color: white;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Web3 Community Alpha</h1>
+        <canvas id="globe-canvas" width="400" height="400"></canvas>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r180/three.min.js"></script>
+    <script>
+        console.log('Starting globe creation...');
+        
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, 400 / 400, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ 
+            canvas: document.getElementById('globe-canvas'),
+            antialias: true,
+            alpha: true
+        });
+
+        console.log('Renderer created:', renderer);
+
+        renderer.setSize(400, 400);
+        renderer.setClearColor(0x000000, 0);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+        directionalLight.position.set(5, 5, 5);
+        scene.add(directionalLight);
+
+        // Create sphere geometry
+        const geometry = new THREE.SphereGeometry(3.5, 64, 64);
+
+        // Create wireframe material with cloudy black color
+        const material = new THREE.MeshBasicMaterial({ 
+            color: 0x333333,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.8
+        });
+
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+        console.log('Sphere created and added to scene');
+
+         // Create orbiting text elements
+         const cryptoTexts = ['Moderator', 'Ambassador', 'Yapper', 'Crypto', 'Defi', 'NFT'];
+        const orbitingTexts = [];
+
+        cryptoTexts.forEach((text, index) => {
+            // Create text using HTML canvas with proper transparency
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.width = 512;
+            canvas.height = 128;
+            
+            // Ensure canvas has transparent background
+            context.globalCompositeOperation = 'source-over';
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Set up text rendering with no background
+            context.fillStyle = '#ffffff';
+            context.font = 'bold 72px Arial';
+            context.textAlign = 'center';
+            context.textBaseline = 'middle';
+            
+            // Draw only the text, no background
+            context.fillText(text, canvas.width / 2, canvas.height / 2);
+            
+            // Create texture with proper alpha handling
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.premultiplyAlpha = false;
+            
+            const spriteMaterial = new THREE.SpriteMaterial({ 
+                map: texture,
+                transparent: true,
+                alphaTest: 0.01,
+                opacity: 1.0
+            });
+            
+            const sprite = new THREE.Sprite(spriteMaterial);
+            sprite.scale.set(3.5, 0.8, 1); // Much larger text sprites
+            
+            // Position text in a circle around the sphere (further out)
+            const angle = (index / cryptoTexts.length) * Math.PI * 2;
+            const radius = 7.5; // Increased radius to keep text clearly outside globe
+            sprite.position.set(
+                Math.cos(angle) * radius,
+                Math.sin(angle) * radius * 0.3,
+                Math.sin(angle) * radius * 0.2
+            );
+            
+            scene.add(sprite);
+            orbitingTexts.push({ mesh: sprite, angle: angle, radius: radius });
+        });
+
+        console.log('Orbiting texts created:', orbitingTexts.length);
+
+        // Set camera position
+        camera.position.z = 8;
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Rotate sphere (slower)
+            sphere.rotation.y += 0.005;
+            sphere.rotation.x += 0.002;
+            
+            // Rotate orbiting texts (much slower)
+            orbitingTexts.forEach((textObj, index) => {
+                textObj.angle += 0.005;
+                textObj.mesh.position.x = Math.cos(textObj.angle) * textObj.radius;
+                textObj.mesh.position.y = Math.sin(textObj.angle) * textObj.radius * 0.3;
+                textObj.mesh.position.z = Math.sin(textObj.angle) * textObj.radius * 0.2;
+                // Keep text facing camera
+                textObj.mesh.lookAt(camera.position);
+            });
+            
+            renderer.render(scene, camera);
+        }
+
+        // Start animation
+        animate();
+        console.log('Animation started - globe should be visible now!');
+    </script>
+</body>
+</html>

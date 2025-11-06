@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globe Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+        #globe-canvas {
+            border: 2px solid #fff;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="globe-canvas"></canvas>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.180.0/build/three.module.js"
+        }
+    }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, 400 / 400, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ 
+            canvas: document.getElementById('globe-canvas'),
+            antialias: true,
+            alpha: true
+        });
+
+        renderer.setSize(400, 400);
+        renderer.setClearColor(0x000000, 0);
+
+        // Lighting for black and white theme
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+        directionalLight.position.set(5, 5, 5);
+        scene.add(directionalLight);
+
+        const pointLight = new THREE.PointLight(0xffffff, 0.6, 100);
+        pointLight.position.set(-5, -5, 5);
+        scene.add(pointLight);
+
+        // Create larger sphere geometry (no profile picture)
+        const geometry = new THREE.SphereGeometry(3.5, 64, 64);
+
+        // Create wireframe material for the globe
+        const material = new THREE.MeshBasicMaterial({ 
+            color: 0xffffff,
+            wireframe: true,
+            transparent: true,
+            opacity: 1.0
+        });
+
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        // Add inner glow sphere
+        const innerGeometry = new THREE.SphereGeometry(3.2, 32, 32);
+        const innerMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.1,
+            side: THREE.BackSide
+        });
+        const innerSphere = new THREE.Mesh(innerGeometry, innerMaterial);
+        scene.add(innerSphere);
+
+        // Add outer ring
+        const ringGeometry = new THREE.RingGeometry(4.5, 5, 32);
+        const ringMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.3,
+            side: THREE.DoubleSide
+        });
+        const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+        ring.rotation.x = Math.PI / 2;
+        scene.add(ring);
+
+        // Create orbiting text elements
+        const cryptoTexts = ['Moderator', 'Ambassador', 'Yapper', 'Crypto|NFT|Defi', 'YourTechbruv'];
+        const orbitingTexts = [];
+
+        cryptoTexts.forEach((text, index) => {
+            // Create simple text using sprites for better performance
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.width = 512;
+            canvas.height = 128;
+            
+            // Black background with white border
+            context.fillStyle = 'rgba(0, 0, 0, 0.9)';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // White border
+            context.strokeStyle = '#ffffff';
+            context.lineWidth = 2;
+            context.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
+            
+            // White text
+            context.fillStyle = '#ffffff';
+            context.font = 'bold 32px Arial';
+            context.textAlign = 'center';
+            context.textBaseline = 'middle';
+            context.fillText(text, canvas.width / 2, canvas.height / 2);
+            
+            const texture = new THREE.CanvasTexture(canvas);
+            const spriteMaterial = new THREE.SpriteMaterial({ 
+                map: texture,
+                transparent: true,
+                opacity: 1.0
+            });
+            
+            const sprite = new THREE.Sprite(spriteMaterial);
+            sprite.scale.set(2, 0.5, 1);
+            
+            // Position text in a circle around the sphere
+            const angle = (index / cryptoTexts.length) * Math.PI * 2;
+            const radius = 6;
+            sprite.position.set(
+                Math.cos(angle) * radius,
+                Math.sin(angle) * radius * 0.3,
+                Math.sin(angle) * radius * 0.2
+            );
+            
+            scene.add(sprite);
+            orbitingTexts.push({ mesh: sprite, angle: angle, radius: radius });
+        });
+
+        // Create particle system
+        const particleCount = 100;
+        const particles = new THREE.BufferGeometry();
+        const particlePositions = new Float32Array(particleCount * 3);
+        const particleColors = new Float32Array(particleCount * 3);
+
+        for (let i = 0; i < particleCount; i++) {
+            const i3 = i * 3;
+            
+            // Random positions around the sphere
+            const radius = 4 + Math.random() * 2;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.random() * Math.PI;
+            
+            particlePositions[i3] = radius * Math.sin(phi) * Math.cos(theta);
+            particlePositions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+            particlePositions[i3 + 2] = radius * Math.cos(phi);
+            
+            // White particles for black and white theme
+            particleColors[i3] = 1; // R
+            particleColors[i3 + 1] = 1; // G
+            particleColors[i3 + 2] = 1; // B
+        }
+
+        particles.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+        particles.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
+
+        const particleMaterial = new THREE.PointsMaterial({
+            size: 0.02,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.6
+        });
+
+        const particleSystem = new THREE.Points(particles, particleMaterial);
+        scene.add(particleSystem);
+
+        // Set camera position for larger globe
+        camera.position.z = 8;
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Rotate sphere and related elements
+            sphere.rotation.y += 0.01;
+            sphere.rotation.x += 0.005;
+            innerSphere.rotation.y += 0.01;
+            innerSphere.rotation.x += 0.005;
+            ring.rotation.z += 0.005;
+            
+            // Rotate orbiting texts
+            orbitingTexts.forEach((textObj, index) => {
+                textObj.angle += 0.02;
+                textObj.mesh.position.x = Math.cos(textObj.angle) * textObj.radius;
+                textObj.mesh.position.y = Math.sin(textObj.angle) * textObj.radius * 0.3;
+                textObj.mesh.position.z = Math.sin(textObj.angle) * textObj.radius * 0.2;
+                // Keep text facing camera
+                textObj.mesh.lookAt(camera.position);
+            });
+            
+            // Rotate particle system
+            particleSystem.rotation.y += 0.005;
+            particleSystem.rotation.x += 0.002;
+            
+            // Animate particles
+            const positions = particleSystem.geometry.attributes.position.array;
+            for (let i = 0; i < particleCount; i++) {
+                const i3 = i * 3;
+                positions[i3 + 1] += Math.sin(Date.now() * 0.001 + i) * 0.001;
+            }
+            particleSystem.geometry.attributes.position.needsUpdate = true;
+            
+            renderer.render(scene, camera);
+        }
+
+        // Start animation
+        animate();
+
+        console.log('🌍 Globe loaded successfully!');
+    </script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel Chibuikem - Web3 Community Alpha</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.180.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Background Video -->
+    <div class="video-background">
+        <video autoplay muted loop>
+            <source src="assets/videos/From KlickPin CF Our Favorite Quotes About Abstract Art & Photography [Video] _ Abstract art photography Motion wallpapers Green screen video backgrounds.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">
+                    <span class="globe-color">Your Tech</span>
+                    <span class="highlight">Bruv</span>
+                </span>
+                <span class="logo-subtitle">Alpha</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-text="Home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-text="About">About</a></li>
+                <li><a href="#projects" class="nav-link" data-text="Projects">Projects</a></li>
+                <li><a href="#skills" class="nav-link" data-text="Skills">Skills</a></li>
+                <li><a href="#education" class="nav-link" data-text="Education">Education</a></li>
+                <li><a href="#contact" class="nav-link" data-text="Contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Globe -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="globe-container">
+                <canvas id="globe-canvas"></canvas>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title" data-text="Your Tech Bruv">
+                    <span class="title-line globe-color" data-text="Your">Your</span>
+                    <span class="title-line globe-color" data-text="Tech">Tech</span>
+                    <span class="title-line highlight" data-text="Bruv">Bruv</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Building the future of decentralized communities
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary">Let's Build Together</button>
+                    <button class="btn-secondary">View My Work</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-left">
+                    <div class="about-text">
+                        <p>Passionate Web3 community builder and full-stack developer with experience in multiple blockchain platforms. Always active in Web3 communities, holla when you see me, lets build the future of decentralized technology together.</p>
+                    </div>
+                    <div class="cards-container">
+                        <div class="card">
+                            <span class="card-number">2+</span>
+                            <span class="card-label">Ambassador Roles</span>
+                        </div>
+                        <div class="card">
+                            <span class="card-number">5+</span>
+                            <span class="card-label">Communities Moderated</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-right">
+                    <div class="profile-image-container">
+                        <img src="assets/images/Myimage.png" alt="Your Tech Bruv" class="profile-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2 class="section-title">Projects & Experience</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Chainbase Ambassador</h3>
+                        <img src="./assets/images/Chainbase.webp" alt="Chainbase" class="project-logo">
+                    </div>
+                    <p>Official ambassador representing Chainbase platform, driving community growth and adoption.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Gata Moderator</h3>
+                        <img src="./assets/images/Gata.png" alt="Gata" class="project-logo">
+                    </div>
+                    <p>Community moderator ensuring positive user experience and platform growth.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Grass Ambassador</h3>
+                        <img src="./assets/images/Grass.jpeg" alt="Grass" class="project-logo">
+                    </div>
+                    <p>Official ambassador for Grass platform, driving community engagement and growth.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Mira Network Mod/Yapper</h3>
+                        <img src="./assets/images/Mira.jpeg" alt="Mira Network" class="project-logo">
+                    </div>
+                    <p>Platform moderator supporting users and maintaining community standards.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Plume Mod</h3>
+                        <img src="./assets/images/Plume.png" alt="Plume" class="project-logo">
+                    </div>
+                    <p>Content moderator ensuring quality and community guidelines compliance.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Vana Mod</h3>
+                        <img src="./assets/images/Vana.png" alt="Vana" class="project-logo">
+                    </div>
+                    <p>Community moderator driving user engagement and platform growth.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Mitosis Ambassador</h3>
+                        <img src="./assets/images/Mitosis.jpeg" alt="Mitosis" class="project-logo">
+                    </div>
+                    <p>Official ambassador for Mitosis, representing the platform and driving community adoption.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Full-Stack Developer @ Ekotec</h3>
+                        <div class="project-logo-placeholder">E</div>
+                    </div>
+                    <p>Full-stack developer working remotely, building scalable web applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Community Management</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Discord Administration</span>
+                        <span class="skill-tag">Telegram Moderation</span>
+                        <span class="skill-tag">Event Planning</span>
+                        <span class="skill-tag">Content Creation</span>
+                        <span class="skill-tag">Community Growth</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Technical Skills</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Full-Stack Development</span>
+                        <span class="skill-tag">React & React Native</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Web3.js</span>
+                        <span class="skill-tag">Smart Contracts</span>
+                        <span class="skill-tag">DeFi Protocols</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Web3 Expertise</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Crypto Trading</span>
+                        <span class="skill-tag">Market Analysis</span>
+                        <span class="skill-tag">Token Economics</span>
+                        <span class="skill-tag">DAO Governance</span>
+                        <span class="skill-tag">NFTs</span>
+                        <span class="skill-tag">Blockchain Technology</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education-section">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-content">
+                <div class="education-item">
+                    <div class="education-header">
+                        <h3>Software Engineering</h3>
+                        <span class="education-period">Current</span>
+                    </div>
+                    <p class="education-institution">African Leadership University (ALU)</p>
+                    <p class="education-description">Pursuing software engineering with focus on Web3 technologies and community building.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="contact-content">
+                <p>Ready to build the future of Web3 together?</p>
+                <div class="contact-buttons">
+                    <a href="https://twitter.com/Cryptomadeit290" class="contact-btn" target="_blank">
+                        <span>Twitter</span>
+                    </a>
+                    <a href="https://github.com/Janviere-dev" class="contact-btn" target="_blank">
+                        <span>GitHub</span>
+                    </a>
+                    <a href="mailto:your-email@example.com" class="contact-btn">
+                        <span>Email</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 YourTechBruv. Building the future of Web3.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
